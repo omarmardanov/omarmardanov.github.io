@@ -12,17 +12,20 @@
 <link rel="stylesheet" href="../assets/ids/css/page-composition/layout.css">
 <link rel="stylesheet" href="../assets/ids/css/components/ids.css">
 <link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/case.css?v=3">
 </head>
 <body class="ids">
+<header class="top">
+  <a class="name" href="../">Omar Mardanov</a>
+  <nav><a class="opt" href="../#partal">All work</a><a href="../resume.html">Résumé</a><a href="https://t.me/omarmardanov">Telegram</a></nav>
+</header>
+<div class="dots" aria-hidden="true"></div>
 
 <main>
   <div class="ids__wrapper">
     <div class="ids__space L"></div>
 
     <div class="ids__text-width">
-      <p><a href="../index.html">&larr; Omar Mardanov</a></p>
-
-      <div class="ids__space S"></div>
 
       <h1>Galifanov, Malkov &amp; Partners — information architecture and a design system</h1>
 
@@ -37,7 +40,7 @@
 
       <p>Deliverable: a full set of static HTML/CSS/JS page templates, no framework or build
       step, self-contained files pulling shared assets — built to be handed to a WordPress
-      developer who implements the CMS layer separately. 18 templates cover the whole site;
+      developer who implements the CMS layer separately. 18 reference pages cover the whole site;
       about 80 individual service pages get generated from one of them once the client's
       content team fills in copy.</p>
 
@@ -173,7 +176,7 @@
       becomes the site's bus factor, carries its own security surface, and costs real time to
       keep alive indefinitely — none of which this firm's scale justifies. Recommended an
       Astro static-site build with a lightweight headless CMS behind it: static output keeps
-      the current speed, the existing 18 templates port across nearly 1:1, and Astro's built-in
+      the current speed, the existing 18 pages port across nearly 1:1, and Astro's built-in
       i18n happens to solve a second requirement that landed the same week — three languages
       (RU/EN/ES), added after the fact. A visual-only language switcher (RU active, EN/ES as
       stub links) went into the header now, so the real switch lands later without touching
@@ -208,6 +211,7 @@
     <div class="ids__space XL"></div>
   </div>
 </main>
+<nav class="next" aria-label="More work"><a href="../">← All work</a><a href="partal.html">Next case: Partal →</a></nav>
 
 <script src="../assets/ba-slider.js" defer></script>
 </body>

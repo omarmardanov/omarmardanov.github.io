@@ -12,22 +12,25 @@
 <link rel="stylesheet" href="../assets/ids/css/page-composition/layout.css">
 <link rel="stylesheet" href="../assets/ids/css/components/ids.css">
 <link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/case.css?v=3">
 </head>
 <body class="ids">
+<header class="top">
+  <a class="name" href="../">Omar Mardanov</a>
+  <nav><a class="opt" href="../#partal">All work</a><a href="../resume.html">Résumé</a><a href="https://t.me/omarmardanov">Telegram</a></nav>
+</header>
+<div class="dots" aria-hidden="true"></div>
 
 <main>
   <div class="ids__wrapper">
     <div class="ids__space L"></div>
 
     <div class="ids__text-width">
-      <p><a href="../index.html">&larr; Omar Mardanov</a></p>
-
-      <div class="ids__space S"></div>
 
       <h1>Partal &mdash; a spare-parts search engine for Azerbaijan</h1>
 
-      <p class="dek">Live at <a href="https://az.partal.app">az.partal.app</a> &mdash; buyer
-      side working, seller sign-in currently broken and deliberately not fixed (see Status).
+      <p class="dek">Live at az.partal.app &mdash; buyers search, sellers sign in with email or
+      Google. No real sellers yet (see Status).
       Personal project: market, product, interface and code, all of it mine.</p>
 
       <p>Buying a car part in Azerbaijan means calling around. Sellers are real shops with
@@ -72,11 +75,11 @@
       <strong>Seller</strong> is behind authentication &mdash; catalogue, product form, bulk
       upload, shop profile, and a daily counter of views and contacts.</p>
 
-      <p>Sellers sign in with a phone number and an SMS code, not email and password. This
-      isn't a preference, it's the market: the people running these shops transact by phone
-      all day, and half of them don't have a working email address they check. The phone
-      number is also what the buyer will call, so registration collects the one identifier
-      the product actually needs.</p>
+      <p>Sellers first signed in with a phone number and an SMS code: the people running these
+      shops transact by phone all day. Firebase phone auth turned out to require the paid plan,
+      so sign-in moved to email and Google, with SMS kept in the code behind a flag. The phone
+      number is still required before a seller gets into the dashboard &mdash; it's what the
+      buyer will call.</p>
 
       <div class="ids__space M"></div>
       <h2 class="XS">Search built for how people actually type</h2>
@@ -132,16 +135,15 @@
           oversight.</td>
         </tr>
         <tr>
-          <td>React compiled in the browser, no build step, one file</td>
-          <td>No toolchain to maintain, deploys are a file copy, and any change is one edit away
-          from live. The cost is real and I'd fix it first at scale: the browser compiles on
-          every load, and nothing is minified.</td>
+          <td>Started with React compiled in the browser, moved to Vite later</td>
+          <td>One file and no toolchain made the first version fast to change. Once the browser
+          compiling on every load became the obvious cost, the app moved to a Vite build.</td>
         </tr>
         <tr>
-          <td>Phone and SMS code instead of email and password</td>
-          <td>Matches how sellers in this market operate, and collects the number the buyer
-          will call anyway. Costs money per message and makes account recovery a support
-          problem.</td>
+          <td>Email and Google sign-in, SMS behind a flag</td>
+          <td>Phone sign-in matched the market better, but costs money per message from day
+          one. Email and Google are free; the phone number is still required in the profile, so
+          the buyer can call.</td>
         </tr>
         <tr>
           <td>Bot protection wired in before there were users</td>
@@ -181,7 +183,7 @@
       <figure class="mockup-wide">
         <img src="../assets/img/partal/landing.jpg" alt="Partal seller landing page, desktop" style="border:1px solid var(--ids__border);">
         <figcaption>Separate landing page, aimed at sellers rather than buyers &mdash;
-        three languages, and an honest free tier while the catalogue is thin.</figcaption>
+        Azerbaijani and Russian, and an honest free tier while the catalogue is thin.</figcaption>
       </figure>
 
       <p>The two audiences needed two front doors. Buyers arrive wanting a part and should meet
@@ -194,19 +196,12 @@
       <div class="ids__space M"></div>
       <h2 class="XS">Status</h2>
 
-      <p>The buyer side is up and can be checked right now: the site loads, and the seller
-      count in the footer is read live from the database. The seller side is not. Phone
-      sign-in stopped working at some point over the past months &mdash; App Check fails to
-      obtain a reCAPTCHA token, so authentication is refused before it starts. Reads still
-      pass, which is why the catalogue renders and only the login is dead. It is a key or a
-      domain allowlist, not a code change.</p>
+      <p>Both sides are up. Since the first version of this page the app moved to a Vite build,
+      sign-in moved to email and Google through an auth proxy on the product's own domain, and
+      the outgoing mail got its own domain records.</p>
 
-      <p>I know that and haven't fixed it. Partal never had distribution &mdash; I built the
-      product and never went and sold it to shops, which is the real next step and a different
-      job from this one. A service with no users doesn't earn maintenance, and I would rather
-      say that plainly than keep a dead login behind a portfolio link and hope nobody clicks
-      it. If the product were picked up again, the key is a ten-minute fix and the last thing
-      I'd worry about.</p>
+      <p>What's missing is distribution: I built the product and haven't sold it to shops yet,
+      which is the real next step and a different job from building.</p>
 
       <p>So the honest number is four seller accounts. Two are mine from testing. One is a
       friend I asked. The fourth is a stranger who found an unadvertised site and registered
@@ -222,14 +217,15 @@
       the market.</p>
 
       <p>If it were picked up again, the order would be: sell it to twenty shops in Baku by
-      hand before touching the code again, then fix the two ceilings named above &mdash; the
-      client-side query and the in-browser compile &mdash; only once there's enough catalogue
+      hand before touching the code again, then fix the ceiling named above &mdash; the
+      client-side query &mdash; only once there's enough catalogue
       to feel them.</p>
     </div>
 
     <div class="ids__space XL"></div>
   </div>
 </main>
+<nav class="next" aria-label="More work"><a href="../">← All work</a><a href="litera.html">Next case: Litera →</a></nav>
 
 </body>
 </html>

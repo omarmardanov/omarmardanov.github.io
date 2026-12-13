@@ -12,17 +12,20 @@
 <link rel="stylesheet" href="../assets/ids/css/page-composition/layout.css">
 <link rel="stylesheet" href="../assets/ids/css/components/ids.css">
 <link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/case.css?v=3">
 </head>
 <body class="ids">
+<header class="top">
+  <a class="name" href="../">Omar Mardanov</a>
+  <nav><a class="opt" href="../#partal">All work</a><a href="../resume.html">Résumé</a><a href="https://t.me/omarmardanov">Telegram</a></nav>
+</header>
+<div class="dots" aria-hidden="true"></div>
 
 <main>
   <div class="ids__wrapper">
     <div class="ids__space L"></div>
 
     <div class="ids__text-width">
-      <p><a href="../index.html">&larr; Omar Mardanov</a></p>
-
-      <div class="ids__space S"></div>
 
       <h1>Litera.Studio — site audit and rebuild</h1>
 
@@ -50,8 +53,8 @@
           <div class="ba-handle" aria-hidden="true"></div>
         </div>
         <figcaption>Same service page, same crop &mdash; drag to compare.
-        <span class="ba-stats"><span class="ba-stat ba-stat-before">9.8MB, 133 requests</span> &rarr;
-        <span class="ba-stat ba-stat-after">0.68MB, 35 requests</span></span> &mdash;
+        <span class="ba-stats"><span class="ba-stat ba-stat-before">7.02MB, 94 requests</span> &rarr;
+        <span class="ba-stat ba-stat-after">0.53MB, 57 requests</span></span> &mdash;
         <a href="https://omarmardanov.github.io/litera-prototype/">live demo</a></figcaption>
       </figure>
 
@@ -215,7 +218,7 @@
       component stylesheets, 10 scripts, zero inline styles, zero inline scripts, zero
       base64 — the exceptions are the JSON-LD blocks (breadcrumb, service, FAQ schema),
       which search engines only read inline. Measured the prototype against their live
-      site: 0.68MB vs 9.8MB, ~35 requests vs 133, WebP with a JPEG fallback, lazy-loading
+      site on the same service page: 0.53MB vs 7.02MB, 57 requests vs 94 (phone, cache off), WebP with a JPEG fallback, lazy-loading
       and alt text everywhere.</p>
 
       <div class="ids__space S"></div>
@@ -257,6 +260,7 @@
     <div class="ids__space XL"></div>
   </div>
 </main>
+<nav class="next" aria-label="More work"><a href="../">← All work</a><a href="1tm.html">Next case: 1tm →</a></nav>
 
 <script src="../assets/ba-slider.js" defer></script>
 </body>

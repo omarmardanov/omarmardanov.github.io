@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Omar Mardanov, design engineer. Projects as business cards: Partal, Litera, COPY.RU, 1tm, 3D stickers, Shanti.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Mardanov</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EО%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(../work/fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-weight:100 900}
+@font-face{font-family:Inter;src:url(../work/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2191,U+2193,U+2212;font-weight:100 900}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font:400 14px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+html,body{height:auto}
+body{margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#card{position:fixed;inset:0;touch-action:none}
+#card canvas{display:block;width:100%;height:100%}
+/* Подсказка: мышь с колёсиком (компьютер) или палец со свайпом (телефон); в конце — анимация вверх */
+.hint{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:28px;pointer-events:none;opacity:.55;transition:opacity .4s}
+.mouse{display:block;width:22px;height:34px;border:1.5px solid #111;border-radius:11px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#111;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.swipe{display:none;width:14px;height:14px;border-left:1.5px solid #111;border-top:1.5px solid #111;transform:rotate(45deg);animation:swipe 1.6s ease-in-out infinite}
+@keyframes swipe{0%{transform:translateY(8px) rotate(45deg);opacity:0}30%{opacity:1}80%{transform:translateY(-8px) rotate(45deg);opacity:0}100%{opacity:0}}
+/* Удержание и вращение: левая кнопка зажата, мышь качается влево-вправо */
+.mouse.drag{animation:sway 2.4s ease-in-out infinite}
+.mouse.drag::after{display:none}
+.mouse.drag::before{content:"";position:absolute;left:0;top:0;width:50%;height:12px;border-right:1.5px solid #111;border-bottom:1.5px solid #111;border-top-left-radius:10px;background:#111}
+@keyframes sway{0%,100%{transform:translateX(-7px) rotate(-8deg)}50%{transform:translateX(7px) rotate(8deg)}}
+.finger{display:none;width:14px;height:14px;border-radius:50%;border:1.5px solid #111;background:rgb(17 17 17 / .15);animation:sway 2.4s ease-in-out infinite}
+@media (pointer:coarse){.mouse{display:none}.swipe,.finger{display:block}}
+@media (prefers-reduced-motion:reduce){.mouse::after,.swipe,.mouse.drag,.finger{animation:none}}
+.nav{position:fixed;top:20px;right:24px;z-index:2;display:flex;gap:20px;font-size:13px}.nav a{text-decoration:none;opacity:.6}.nav a:hover{opacity:1}@media (max-width:600px){.nav{top:14px;right:16px;gap:16px}}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="../work/en/resume.html">CV</a><a href="../work/en/">Case studies</a><a href="../" lang="ru">RU</a></nav>
+<div id="card" aria-label="Визитка Омара Марданова: дизайн-инженер. Телеграм @omarmardanov, omarmardanov@gmail.com"></div>
+<div class="hint" aria-hidden="true"><span class="mouse"></span><span class="swipe"></span><span class="mouse drag"></span><span class="finger"></span></div>
+<script type="importmap">{"imports":{"three":"../c/vendor/three/build/three.module.js","three/addons/":"../c/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="../c/cards.js"></script>
+</body>
+</html>
