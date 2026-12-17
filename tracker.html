@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://omarmardanov.github.io/tracker.html">
+<meta property="og:title" content="Расходы записываются сами: Трекер финансов. Омар Марданов">
+<meta property="og:description" content="Платишь картой, и айфон сам записывает расход. Приложения нет, хватило стандартных «Команд».">
+<meta property="og:url" content="https://omarmardanov.github.io/tracker.html">
+<meta property="og:image" content="https://omarmardanov.github.io/img/s/t-tr.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Расходы записываются сами: Трекер финансов. Омар Марданов</title>
+<meta name="description" content="Платишь картой, и айфон сам записывает расход. Приложения нет, хватило стандартных «Команд».">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="site.css?v=29">
+</head>
+<body class="case c-tracker">
+<nav class="top"><a href="./">Омар Марданов</a><p><a href="copy.html">Копицентры</a><a href="litera.html">Типография</a><a href="partal.html">Автозапчасти</a><a href="tm.html">Юрфирма</a><a href="tracker.html" aria-current="page">Финтрекер</a></p><div><a href="resume.html">Резюме</a><a href="https://t.me/omarmardanov" target="_blank" rel="noopener">Телеграм</a><a href="mailto:omarmardanov@gmail.com">Почта</a></div></nav>
+<main>
+<header class="hd"><div><h1>Расходы записываются сами</h1>
+<div class="lead"><p>Я веду учёт денег на айфоне, но приложения для этого у меня нет. Всё работает в стандартных «Командах», а записи лежат в моём iCloud.</p></div></div><img src="img/shortcuts.webp" width="256" height="256" alt="Иконка «Команд»"></header>
+<div class="w phones"><div><div class="ios app"><div class="bz"><div class="sc"><video class="" src="img/v/tr-pay.mp4" poster="img/v/tr-pay.jpg" width="804" height="1656" muted loop playsinline preload="none" tabindex="0" aria-label="Анимация: оплата картой, затем уведомление о записанном расходе"></video></div></div></div><span>Заплатил картой</span></div><div><div class="ios app"><div class="bz"><div class="sc"><video class="" src="img/v/tr.mp4" poster="img/v/tr.jpg" width="804" height="1656" muted loop playsinline preload="none" tabindex="0" aria-label="Анимация: выбираю категорию, ввожу 450, запись сохранена, потом открываю итоги"></video></div></div></div><span>Записал наличные</span></div><div><div class="ios app"><div class="bz"><div class="sc"><img src="img/c/tr-sum.jpg" width="804" height="1656" alt="Итоги в рублях: счета, расходы и доходы за месяц" loading="lazy"></div></div></div><span>Открыл итоги</span></div></div>
+<h2>Оплата картой</h2>
+<div class="t"><p>В «Командах» есть автоматизация, которая срабатывает на оплату из Wallet. Прикладываешь телефон к терминалу, и трекер запускается сам. Wallet передаёт ему сумму, магазин и карту, он записывает расход и присылает уведомление.</p></div>
+<h2>Наличные</h2>
+<div class="t"><p>Их записываю руками. Свой экран в «Командах» нарисовать нельзя, есть только системные меню, так что дизайнеру остаётся порядок вопросов: категория, сумма, готово. Счёт подставляется последний, комментарий спрятан в «Ещё».</p></div>
+<h2>Итоги</h2>
+<div class="t"><p>Рубли, манаты, крипта и граммы золота складываются в одну сумму по курсу дня. Последние курсы остаются на телефоне, поэтому итог считается и без интернета.</p></div>
+<h2>Где лежат данные</h2>
+<div class="t"><p>В обычном текстовом файле, по строке на операцию. Если трекер сломается, файл всё равно можно открыть и прочитать:</p></div>
+<div class="w tx"><div><code>2026-10-01<i>;</i></code><span>дата</span></div><div><code>-450<i>;</i></code><span>сумма, минус это расход</span></div><div><code>RUB<i>;</i></code><span>валюта</span></div><div><code>Карта<i>;</i></code><span>счёт</span></div><div><code>Транспорт<i>;</i></code><span>категория</span></div><div><code><i>;</i></code><span>комментарий, тут пусто</span></div><div><code>261001093015</code><span>номер записи, по нему отменяют</span></div></div>
+<h2>1 372 действия</h2>
+<div class="t"><p>Первые шесть команд я натыкал на телефоне вручную. Теперь команда одна, в ней 1 372 действия, и собирает её скрипт. Вот кусок, который записывает расход:</p></div>
+<pre class="w">cat = setvar("Category", cat_item)
+amt = ask([cat, " · ", acc, ", ", cur], "Number")
+sign = "-" if kind == "расход" else ""
+append(TX, DAY, ";" + sign, amt, ";", cur, ";", acc, ";", cat, ";;",
+       CurrentDate("yyMMddHHmmss"))
+notify("-" if sign else "+", amt, " ", cur, " · ", cat, " ✓")</pre>
+<div class="t"><p>Труднее всего оказалось просто сложить числа. Калькулятор «Команд» принимает около тысячи знаков, и длинная сумма в него не влезает. Пришлось складывать порциями по восемьдесят. Шесть тысяч операций на маке считаются за 1,9 секунды.</p></div>
+<h2>Переезд из ZenMoney</h2>
+<div class="t"><p>Загрузил свою выгрузку оттуда: 625 строк превратились в 702, потому что перевод между счетами это две записи. Отдельно посчитал всё на Python, и остатки сошлись на всех 16 счетах.</p></div>
+<p class="note">2026, сделал для себя. Сценарии и тексты мои, команду собирает скрипт на Python, писал через Claude Code. Суммы в роликах придуманы.</p>
+<aside class="rest"><a href="copy.html"><img src="img/s/t-copy.jpg" width="1840" height="920" alt="" loading="lazy"><span>COPY.RU</span></a><a href="litera.html"><img src="img/s/t-litera.jpg" width="920" height="920" alt="" loading="lazy"><span>Литера.Студия</span></a><a href="partal.html"><img src="img/s/t-pt.jpg" width="920" height="920" alt="" loading="lazy"><span>Partal</span></a><a href="tm.html"><img src="img/s/t-tm.jpg" width="1840" height="920" alt="" loading="lazy"><span>Галифанов, Мальков и Партнёры</span></a></aside>
+</main>
+<script src="site.js?v=29"></script>
+</body>
+</html>
