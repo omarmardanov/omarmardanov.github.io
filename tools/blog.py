@@ -137,13 +137,13 @@ def page(f, title, desc, body, cls=''):
 {'<meta name="robots" content="noindex">' if LAB else f'<link rel="canonical" href="{U}{"" if f == "index.html" else f}">'}
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="icon" href="../img/icon.png?v=2">
+<link rel="icon" href="../img/icon.png?v=8">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=30">
+<link rel="stylesheet" href="../site.css?v=62">
 <link rel="stylesheet" href="../blog.css?v={V}">
 </head>
 <body class="blog {cls}">
-<nav class="top"><a href="../">Омар Марданов</a><div>{nav}</div></nav>
+<nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt="">Омар Марданов</a><div>{nav}</div></nav>
 <main>
 {body}
 </main>

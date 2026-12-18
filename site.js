@@ -19,7 +19,15 @@ document.querySelectorAll('.demo').forEach(d => {
   });
 });
 document.querySelectorAll('.more button').forEach(b => b.onclick = () => b.closest('.pages').classList.add('all'));
-document.querySelectorAll('.rng input').forEach(r => r.oninput = () => r.closest('figure').querySelector('.ba').style.setProperty('--p', r.value + '%'));
+document.querySelectorAll('.rng input').forEach(r => {
+  const ba = r.closest('figure').querySelector('.ba');
+  r.oninput = () => ba.style.setProperty('--p', r.value + '%');
+  /* тянуть можно и за саму картинку */
+  const go = e => { const b = ba.getBoundingClientRect(); r.value = (e.clientX - b.left) / b.width * 100; r.oninput(); };
+  ba.onpointerdown = e => { ba.setPointerCapture(e.pointerId); go(e); };
+  ba.onpointermove = e => { if (ba.hasPointerCapture(e.pointerId)) go(e); };
+  ba.ondragstart = e => e.preventDefault();
+});
 
 /* запись играет, пока её видно; клик или пробел ставит на паузу */
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -29,4 +37,50 @@ document.querySelectorAll('video').forEach(v => {
   const flip = () => { if (v.paused) { delete v.dataset.off; v.play(); } else { v.dataset.off = 1; v.pause(); } };
   v.onclick = flip; v.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
   see.observe(v);
+});
+
+/* трекер: нажал «Метро», в файле появилась строка */
+document.querySelectorAll('.day').forEach(d => {
+  const log = d.querySelector('pre'), sum = d.querySelector('.sum b'), undo = d.querySelector('.undo'), z = n => String(n).padStart(2, '0');
+  let rows = [], last = 0;
+  const draw = () => {
+    log.replaceChildren(...rows.map(r => { const e = document.createElement('span'); e.textContent = r.t + '\n'; return e; }));
+    sum.textContent = rows.reduce((a, r) => a + r.s, 0).toLocaleString('ru-RU') + ' ₽'; undo.hidden = !rows.length; log.scrollTop = log.scrollHeight;
+  };
+  d.querySelectorAll('.pay button').forEach(b => b.onclick = () => {
+    last = Math.max(Date.now(), last + 1000); const n = new Date(last), y = n.getFullYear(), m = z(n.getMonth() + 1), a = z(n.getDate());
+    rows.push({ s: +b.dataset.s, t: `${y}-${m}-${a};-${b.dataset.s};RUB;Карта;${b.dataset.c};;${String(y).slice(2)}${m}${a}${z(n.getHours())}${z(n.getMinutes())}${z(n.getSeconds())}` }); draw();
+  });
+  undo.onclick = () => { rows.pop(); draw(); };
+  d.querySelector('.pay button').click();
+});
+
+/* главная: обложка оживает под мышью, на телефоне один раз, когда появилась на экране */
+document.querySelectorAll('.works svg').forEach(v => {
+  if (still) return;
+  const a = v.closest('a'), wait = t => new Promise(r => setTimeout(r, t));
+  const pt = v.matches('.cv-partal') && [...v.querySelectorAll('.q,.a')];
+  /* ответы посчитаны разбором из самого приложения */
+  const Q = [['колодки', 'камри 2016', 'Tormoz bəndi', 'Camry'], ['радиатор', 'пежо 308', 'Radiator', '308'], ['генератор', 'акцент', 'Alternator', 'Accent'], ['помпа', 'камри 2012', 'Su pompası', 'Camry'], ['стартер', 'элантра', 'Starter motor', 'Elantra']];
+  let n = 0, busy = false;
+  const type = async () => {
+    if (busy) return; busy = true;
+    const q = Q[n = (n + 1) % Q.length]; pt.forEach(e => e.textContent = '');
+    for (const i of [0, 1]) for (let k = 1; k <= q[i].length; k++) { pt[i].textContent = q[i].slice(0, k); await wait(55); }
+    await wait(200); pt[2].textContent = q[2]; pt[3].textContent = q[3]; busy = false;
+  };
+  const cut = p => v.style.setProperty('--p', p + '%');
+  const slide = async (to, ms) => { const from = parseFloat(v.style.getPropertyValue('--p')) || 50, t0 = performance.now();
+    for (let t = 0; t < 1;) { await new Promise(requestAnimationFrame); t = Math.min(1, (performance.now() - t0) / ms); cut(from + (to - from) * (1 - (1 - t) ** 3)); } };
+  if (matchMedia('(hover:hover)').matches) {
+    if (pt) a.onmouseenter = type;
+    if (v.matches('.cv-tm')) { v.onmousemove = e => { const b = v.getBoundingClientRect(); cut((e.clientX - b.left) / b.width * 100); }; v.onmouseleave = () => slide(50, 350); }
+    return;
+  }
+  new IntersectionObserver(async (es, o) => {
+    if (!es[0].isIntersecting) return; o.disconnect();
+    if (pt) return type();
+    if (v.matches('.cv-tm')) { await slide(82, 700); await slide(18, 1000); return slide(50, 700); }
+    v.classList.add('on'); await wait(v.matches('.cv-tracker') ? 5000 : 1200); v.classList.remove('on');
+  }, { threshold: .7 }).observe(v);
 });
