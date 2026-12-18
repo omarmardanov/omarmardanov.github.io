@@ -1,7 +1,6 @@
 /* блог: текст PT Serif узкой колонкой, заголовки и служебное Inter, сноски на полях */
 .blog{--col:min(34em,100%)}
-.blog main{padding-left:max(var(--g),9vw);padding-right:var(--g)}
-.blog h1{font-size:clamp(34px,4.6vw,64px);line-height:1.02;max-width:14em;margin:clamp(32px,5vw,72px) 0 0}
+.blog h1{font-size:clamp(34px,4.6vw,64px);line-height:1.02;max-width:14em;margin:clamp(20px,2.4vw,48px) 0 0}
 .blog .sub{margin:16px 0 0;color:var(--mut);font-size:17px}
 .blog time,.blog mark{font-size:15px;color:var(--mut)}
 .blog mark{background:#fde68a;color:#111;padding:1px 6px;border-radius:4px;margin-left:6px}
@@ -18,7 +17,7 @@
 @media(max-width:600px){.list li{grid-template-columns:1fr}.list time{order:-1;padding:0}}
 
 /* заметка */
-.entry article header{margin-top:clamp(32px,5vw,72px)}
+.entry article header{margin-top:clamp(20px,2.4vw,48px)}
 .entry h1{margin-top:10px}
 .post{max-width:var(--col);margin-top:clamp(28px,3vw,44px);font:400 clamp(18px,1.45vw,21px)/1.55 var(--serif);hyphens:auto;-webkit-hyphens:auto}
 .post>*+*{margin-top:.8em}
@@ -32,7 +31,7 @@
 .post pre{background:#f1f0ec;color:var(--ink);font-size:15px;margin-left:0!important;margin-right:0!important;padding:16px 18px;border-radius:8px;overflow-x:auto}
 .post pre code{background:none;padding:0;line-height:1.5}
 .post a{text-decoration-color:color-mix(in srgb,var(--acc) 55%,transparent)}.post a:hover{text-decoration-color:var(--acc)}
-.post figure{margin:1.6em 0;width:min(calc(100vw - max(var(--g),9vw) - var(--g)),40em)}
+.post figure{margin:1.6em 0;width:min(calc(100vw - 2*var(--g)),40em)}
 .post figure img{border-radius:6px;background:#f1f0ec}
 .post figcaption{font:400 15px/1.4 Inter,system-ui,sans-serif}
 .entry footer{max-width:var(--col);margin-top:40px;display:flex;flex-wrap:wrap;gap:6px}

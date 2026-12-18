@@ -22,7 +22,7 @@ SRC = os.path.join(ROOT, 'posts')
 LAB = '--lab' in sys.argv
 OUT = os.path.join(ROOT, 'lab', 'p', 'blog') if LAB else os.path.join(ROOT, 'blog')
 U = 'https://omarmardanov.github.io/blog/'
-V = '2'
+V = '3'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 
 def typo(s):
@@ -128,7 +128,7 @@ def taglinks(p): return ' '.join(f'<a href="{tagurl(t)}">{t}</a>' for t in p['ta
 
 NAV = [('./', 'Блог'), ('../resume.html', 'Резюме'), ('https://t.me/omarmardanov', 'Телеграм'), ('mailto:omarmardanov@gmail.com', 'Почта')]
 def page(f, title, desc, body, cls=''):
-    nav = ''.join(f'<a href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{s}</a>' for u, s in NAV)
+    nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == './' and f == 'index.html' else '') + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{s}</a>' for u, s in NAV)
     open(os.path.join(OUT, f), 'w', encoding='utf8').write(f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -139,11 +139,11 @@ def page(f, title, desc, body, cls=''):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="../img/icon.png?v=8">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=62">
+<link rel="stylesheet" href="../site.css?v=65">
 <link rel="stylesheet" href="../blog.css?v={V}">
 </head>
 <body class="blog {cls}">
-<nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt="">Омар Марданов</a><div>{nav}</div></nav>
+<nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt=""><span>Омар Марданов<small>Дизайнер, Баку</small></span></a><div>{nav}</div></nav>
 <main>
 {body}
 </main>
