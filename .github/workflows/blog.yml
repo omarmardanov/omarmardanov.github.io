@@ -1,0 +1,26 @@
+# Пересобирает blog/ из posts/, когда меняются заметки (в том числе из Pages CMS)
+name: Блог
+on:
+  push:
+    branches: [main]
+    paths: ['posts/**', 'img/blog/**', 'tools/**', '.github/workflows/blog.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: blog
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/test_blog.py
+      - run: python3 tools/blog.py
+      - name: Сохранить собранный блог
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898900+github-actions[bot]@users.noreply.github.com'
+          git add blog
+          git diff --cached --quiet || { git commit -m 'Rebuild the blog'; git push; }

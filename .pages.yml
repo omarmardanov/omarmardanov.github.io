@@ -1,0 +1,38 @@
+# Pages CMS (app.pagescms.org): редактор заметок блога. После сохранения GitHub сам пересобирает blog/.
+media:
+  input: img/blog
+  output: /img/blog
+content:
+  - name: posts
+    label: Заметки
+    type: collection
+    path: posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Теги
+        type: string
+        list: true
+      - name: draft
+        label: Черновик (не публиковать)
+        type: boolean
+        default: true
+      - name: body
+        label: Текст
+        type: rich-text
