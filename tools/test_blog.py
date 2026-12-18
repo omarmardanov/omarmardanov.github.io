@@ -1,4 +1,5 @@
 """Проверки разбора заметок: python3 tools/test_blog.py"""
+import re
 from blog import md, meta
 def has(src, *want):
     out = md(src)
@@ -29,4 +30,7 @@ h = meta("title: 'Пример: ''кавычки'''\ndate: '2026-12-18'\ntags:\n
 assert h == {'title': "Пример: 'кавычки'", 'date': '2026-12-18', 'tags': ['дизайн', 'сайт'], 'draft': False}, h
 assert meta('tags: [дизайн, "ИИ, агенты"]\ndraft: true') == {'tags': ['дизайн', 'ИИ, агенты'], 'draft': True}
 assert meta('tags: дизайн, сайт')['tags'] == 'дизайн, сайт'
+from blog import latin
+assert latin(re.sub(r'^\d{4}-\d{2}-\d{2}-?', '', '2026-12-18-pro-shrifty')) == 'pro-shrifty'
+assert latin('Как устроен блог') == 'kak-ustroen-blog'
 print('ok')
