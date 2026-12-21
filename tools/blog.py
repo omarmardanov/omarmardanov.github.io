@@ -137,9 +137,9 @@ def page(f, title, desc, body, cls=''):
 {'<meta name="robots" content="noindex">' if LAB else f'<link rel="canonical" href="{U}{"" if f == "index.html" else f}">'}
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="icon" href="../img/icon.png?v=8">
+<link rel="icon" href="../img/icon.png?v=9">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=87">
+<link rel="stylesheet" href="../site.css?v=95">
 <link rel="stylesheet" href="../blog.css?v={V}">
 </head>
 <body class="blog {cls}">
