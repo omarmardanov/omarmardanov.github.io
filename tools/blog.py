@@ -9,6 +9,7 @@ title: Заголовок
 date: 2026-12-18
 tags: [дизайн, инструменты]
 draft: true          (необязательно: черновик не попадает на сайт)
+cover: файл.jpg      (необязательно: превью для соцсетей из img/blog/, 1200×630 jpg; без него общее)
 ---
 Абзацы через пустую строку. ## и ### заголовки, > цитата, - и 1. списки, ``` код.
 Картинка отдельным абзацем: ![описание](/img/blog/файл.jpg "подпись").
@@ -119,7 +120,7 @@ def read(f):
     if isinstance(tags, str): tags = tags.split(',')
     slug = latin(re.sub(r'^\d{4}-\d{2}-\d{2}-?', '', f[:-3])) or latin(str(h['title']))
     return {'slug': slug, 'title': str(h['title']), 'date': datetime.date.fromisoformat(str(h['date'])[:10]),
-            'tags': [str(x).strip() for x in tags if str(x).strip()], 'draft': h.get('draft') is True, 'body': md(t[m.end():])}
+            'tags': [str(x).strip() for x in tags if str(x).strip()], 'draft': h.get('draft') is True, 'cover': h.get('cover'), 'body': md(t[m.end():])}
 
 def day(d): return f'{d.day}\u00a0{MONTHS[d.month - 1]} {d.year}'
 LAT = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 'a b v g d e e zh z i y k l m n o p r s t u f h ts ch sh sch - y - e yu ya'.split()))
@@ -127,7 +128,7 @@ def tagurl(t): return 'tag-' + latin(t) + '.html'
 def taglinks(p): return ' '.join(f'<a href="{tagurl(t)}">{t}</a>' for t in p['tags'])
 
 NAV = [('./', 'Блог'), ('../resume.html', 'Резюме'), ('https://t.me/omarmardanov', 'Телеграм'), ('mailto:omarmardanov@gmail.com', 'Почта')]
-def page(f, title, desc, body, cls=''):
+def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
     nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == './' and f == 'index.html' else '') + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{s}</a>' for u, s in NAV)
     open(os.path.join(OUT, f), 'w', encoding='utf8').write(f'''<!doctype html>
 <html lang="ru">
@@ -137,11 +138,15 @@ def page(f, title, desc, body, cls=''):
 {'<meta name="robots" content="noindex">' if LAB else f'<link rel="canonical" href="{U}{"" if f == "index.html" else f}">'}
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{U.rsplit('blog/', 1)[0]}{og}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.png?v=9">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=97">
+<link rel="stylesheet" href="../site.css?v=98">
 <link rel="stylesheet" href="../blog.css?v={V}">
-</head>
+{"" if LAB else '<script data-goatcounter="https://omarmardanov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'}</head>
 <body class="blog {cls}">
 <nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt=""><span>Омар Марданов<small>Дизайнер, Баку</small></span></a><div>{nav}</div></nav>
 <main>
@@ -176,7 +181,7 @@ def build():
         page(p['slug'] + '.html', f'{p["title"]}. Блог Омара Марданова', lede(p)[:160],
              f'<article><header><time datetime="{p["date"]}">{day(p["date"])}</time>' + (' <mark>черновик</mark>' if p['draft'] else '') +
              f'<h1>{typo(html.escape(p["title"]))}</h1></header>\n<div class="post">{p["body"]}</div>\n'
-             f'<footer>{taglinks(p)}</footer></article>{foot}', 'entry')
+             f'<footer>{taglinks(p)}</footer></article>{foot}', 'entry', *(['img/blog/' + p['cover']] if p['cover'] else []))
     page('index.html', 'Блог Омара Марданова', 'Заметки о дизайне, инструментах и работе с ИИ.',
          '<h1>Блог</h1><p class="sub">Заметки о дизайне, инструментах и работе с ИИ. <a href="rss.xml">RSS</a></p>' + listing(pub), 'home-blog')
     for t in sorted({t for p in pub for t in p['tags']}):
