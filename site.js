@@ -60,12 +60,12 @@ document.querySelectorAll('.works svg').forEach(v => {
   if (still) return;
   const a = v.closest('a'), wait = t => new Promise(r => setTimeout(r, t));
   const pt = v.matches('.cv-partal') && [...v.querySelectorAll('.q,.a')];
-  /* ответы посчитаны разбором из самого приложения */
-  const Q = [['колодки', 'камри 2016', 'Tormoz bəndi', 'Camry'], ['радиатор', 'пежо 308', 'Radiator', '308'], ['генератор', 'акцент', 'Alternator', 'Accent'], ['помпа', 'камри 2012', 'Su pompası', 'Camry'], ['стартер', 'элантра', 'Starter motor', 'Elantra']];
+  /* запросы так, как их пишут в Баку; ответы посчитаны parseQuery из ~/pet/partal (проверено 21.12) */
+  const Q = [['tormoz', 'camry 2016', 'Tormoz bəndi', 'Camry'], ['radyator', 'pejo 308', 'Radiator', '308'], ['generator', 'accent', 'Alternator', 'Accent'], ['pompa', 'камри 2012', 'Su pompası', 'Camry'], ['стартер', 'elantra', 'Starter motor', 'Elantra']];
   let n = 0, busy = false;
   const type = async () => {
     if (busy) return; busy = true;
-    const q = Q[n = (n + 1) % Q.length]; pt.forEach(e => e.textContent = '');
+    const q = Q[n = (n + 1) % Q.length]; pt.forEach(e => e.textContent = ''); v.querySelectorAll('.pi').forEach((e, i) => e.classList.toggle('on', i === n));
     for (const i of [0, 1]) for (let k = 1; k <= q[i].length; k++) { pt[i].textContent = q[i].slice(0, k); await wait(55); }
     await wait(200); pt[2].textContent = q[2]; pt[3].textContent = q[3]; busy = false;
   };

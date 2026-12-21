@@ -110,10 +110,9 @@ figure.t{margin-top:0}
 .works .full{grid-column:1/-1}
 /* обо мне: отдельная часть под работами, на тех же трёх колонках */
 .me{display:grid;grid-template-columns:repeat(3,1fr);gap:24px var(--gap);align-items:start;margin:clamp(88px,9vw,152px) 0 clamp(16px,3vw,48px)}
-.me>img{width:clamp(112px,13vw,220px);border-radius:50%}
 .me>p{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-left:clamp(16px,3vw,56px);font-size:clamp(18px,1.65vw,25px);line-height:1.3;letter-spacing:-.01em}
-.bio{font:400 clamp(17px,1.2vw,19px)/1.55 var(--serif)}.bio p+p{margin-top:.8em}
-@media(max-width:1000px){.me{grid-template-columns:112px 1fr auto;gap:28px}.me>p{padding-left:0}}
+.bio{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);font:400 clamp(17px,1.2vw,19px)/1.55 var(--serif)}.bio p{padding-right:clamp(0px,2vw,40px)}
+@media(max-width:1000px){.me{grid-template-columns:1fr auto;gap:28px}.me>p{padding-left:0}.bio{grid-column:auto;display:block}.bio p{padding:0}.bio p+p{margin-top:.8em}}
 
 /* айфон: --u это 1pt экрана шириной 390 */
 .ios{container-type:inline-size;width:100%;max-width:380px;position:relative}
@@ -307,8 +306,8 @@ pre{background:#1b1030;color:#e9e2f5;padding:clamp(16px,3vw,44px);font-size:clam
 .four{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px clamp(12px,3vw,48px);margin-top:28px}.three p{font:400 clamp(17px,1.25vw,19px)/1.5 var(--serif)}
 .ask{background:#fff;padding:clamp(16px,3vw,44px)}
-.ask input{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:500 clamp(18px,4.4vw,64px)/1.2 Inter,sans-serif;letter-spacing:-.03em;padding:0 0 .2em}
-.ask input:focus{outline:0;border-color:#ff5a1c}
+.ask .aq{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:500 clamp(26px,4.4vw,64px)/1.2 Inter,sans-serif;letter-spacing:-.03em;padding:0 0 .2em}
+.try [aria-pressed=true]{background:var(--ink);color:#fff}.try [aria-pressed=true]:hover{background:var(--ink)}
 .try{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 clamp(24px,3vw,44px)}
 .try button,.undo{border:0;background:#ecece6;color:#111;font:500 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer}.try button:hover{background:#dedfd5}
 .ask dl{display:grid;grid-template-columns:1.6fr 1.2fr 1fr .8fr .9fr;gap:16px}.ask dt{font-size:15px;color:var(--mut)}.ask dd{font-size:clamp(18px,1.9vw,28px);line-height:1.25;letter-spacing:-.015em;margin-top:4px;color:#b5b5ae}.ask .ok dd{color:var(--ink)}
@@ -326,7 +325,7 @@ pre{background:#1b1030;color:#e9e2f5;padding:clamp(16px,3vw,44px);font-size:clam
 .cv-copy rect{fill:#d6caf9;stroke:#8b6be0;stroke-width:3;transition:fill .25s}.cv-copy text{fill:#1c0d3a;transition:fill .25s}.works .cv-copy text{font-weight:500}.works .cv-copy .d{fill:#6a43c9;font-weight:400;letter-spacing:-.02em}
 .cv-copy g:hover rect{fill:#7334cf}.cv-copy g:hover text,.cv-copy g:hover .d{fill:#fff}
 .cv-litera .st{transform-box:fill-box;transform-origin:100% 0;transition:transform .5s cubic-bezier(.3,0,.1,1)}a:hover .cv-litera .st,a:focus-visible .cv-litera .st,.cv-litera.on .st{transform:translateY(26px) rotate(-5deg)}
-.works .cv-partal .l{fill:#777;letter-spacing:-.02em}.works .cv-partal .a{letter-spacing:-.045em}.cv-partal text{fill:#111}
+.works .cv-partal .l{fill:#777;letter-spacing:-.02em}.works .cv-partal .a{letter-spacing:-.045em}.cv-partal text{fill:#111}.cv-partal .pi{opacity:0;transition:opacity .35s}.cv-partal .pi.on{opacity:1}
 .cv-tm .old{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}.cv-tm.on{--p:50%}
 .cv-tracker text{fill:#fff}.works .cv-tracker text{font-weight:500}.works .cv-tracker .l{fill:#b9a2ff;letter-spacing:-.02em}.cv-tracker path{stroke:#6f4fd0;stroke-width:3}
 .tape{animation:tape 30s linear infinite paused}a:hover .tape,a:focus-visible .tape,.on .tape{animation-play-state:running}
@@ -350,3 +349,9 @@ pre{background:#1b1030;color:#e9e2f5;padding:clamp(16px,3vw,44px);font-size:clam
 @media(max-width:500px){.top{row-gap:12px}}
 /* резюме: тот же левый край, что у главной и блога */
 .case.cv{--m:var(--g)}.cv h1{font-size:clamp(34px,4.6vw,64px);line-height:1.02;margin:clamp(20px,2.4vw,48px) 0 clamp(18px,2vw,28px)}
+/* Partal: телефон с результатами, слева кто что написал, справа карточка продавца */
+.pvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,48px);padding:clamp(8px,2vw,24px) 0 clamp(28px,5vw,80px)}
+.pvb .ios{max-width:400px}.pvb em{font-style:normal;color:#ff5419}.pvb .m{margin-top:clamp(28px,4vw,56px)}.pvb .l{padding-top:clamp(40px,8vw,140px)}
+.pvb p{margin:0;font:500 clamp(22px,3.4vw,52px)/1.08 Inter,sans-serif;letter-spacing:-.035em}.pvb p span{display:block;font-size:15px;letter-spacing:0;color:#6b6b65;margin-bottom:10px}
+.pvb .r{position:relative;padding-top:clamp(240px,36vw,520px)}.pvb .r img{display:block;width:min(112%,440px);max-width:none;height:auto;margin-left:-30%;border-radius:clamp(14px,1.6vw,22px);box-shadow:0 24px 60px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.06);position:relative;z-index:3}.pvb .r p{margin:18px 0 0 -30%}
+@media(max-width:720px){.pvb{grid-template-columns:1fr}.pvb .l{padding-top:0}.pvb .m{margin-top:20px}.pvb .ios{max-width:300px;margin:0 auto}.pvb .r{padding-top:0;margin-top:-200px}.pvb .r img{width:88%;margin-left:12%}.pvb .r p{margin-left:12%}}

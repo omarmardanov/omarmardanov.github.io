@@ -139,7 +139,7 @@ def page(f, title, desc, body, cls=''):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="../img/icon.png?v=8">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=82">
+<link rel="stylesheet" href="../site.css?v=87">
 <link rel="stylesheet" href="../blog.css?v={V}">
 </head>
 <body class="blog {cls}">
