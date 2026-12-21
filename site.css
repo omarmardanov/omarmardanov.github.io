@@ -383,3 +383,7 @@ pre{background:#1b1030;color:#e9e2f5;padding:clamp(16px,3vw,44px);font-size:clam
 .fit .q b{font-weight:500;color:#ff5419}
 @media(max-width:720px){.fit{grid-template-columns:1fr}}
 .lead p+p{margin-top:.7em}
+/* конец кейса: статус, следующая работа, остальные */
+.case .note{padding-top:20px;border-top:1px solid var(--ink);color:var(--ink);font-size:17px}
+.rest h2{margin:0 0 clamp(16px,2vw,28px);font:500 15px/1.2 Inter,sans-serif;letter-spacing:0;color:var(--mut)}
+.rest h2{flex-basis:100%;margin-bottom:0}.case .rest{margin-top:clamp(88px,10vw,160px)}
