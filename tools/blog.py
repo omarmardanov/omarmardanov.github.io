@@ -127,7 +127,7 @@ LAT = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэю
 def tagurl(t): return 'tag-' + latin(t) + '.html'
 def taglinks(p): return ' '.join(f'<a href="{tagurl(t)}">{t}</a>' for t in p['tags'])
 
-NAV = [('./', 'Блог'), ('../resume.html', 'Резюме'), ('https://t.me/omarmardanov', 'Телеграм'), ('mailto:omarmardanov@gmail.com', 'Почта')]
+NAV = [('./', 'Блог'), ('../resume.html', 'Резюме'), ('https://t.me/omarmardanov', 'Телеграм'), ('mailto:omarmardanov@gmail.com', 'omarmardanov@gmail.com')]
 def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
     nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == './' and f == 'index.html' else '') + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{s}</a>' for u, s in NAV)
     open(os.path.join(OUT, f), 'w', encoding='utf8').write(f'''<!doctype html>
@@ -144,7 +144,7 @@ def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.png?v=9">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=99">
+<link rel="stylesheet" href="../site.css?v=100">
 <link rel="stylesheet" href="../blog.css?v={V}">
 {"" if LAB else '<script data-goatcounter="https://omarmardanov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'}</head>
 <body class="blog {cls}">
@@ -152,6 +152,7 @@ def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
 <main>
 {body}
 </main>
+<script src="../site.js?v=100"></script>
 </body>
 </html>
 ''')

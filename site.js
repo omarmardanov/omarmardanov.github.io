@@ -85,3 +85,17 @@ document.querySelectorAll('.works svg').forEach(v => {
     v.classList.add('on'); await wait(v.matches('.cv-tracker') ? 5000 : 1200); v.classList.remove('on');
   }, { threshold: .7 }).observe(v);
 });
+
+/* почта: нажал, адрес скопирован; если скопировать нельзя, откроется почтовая программа */
+document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+  let t; a.dataset.tip = 'Скопировать';
+  const say = document.createElement('span'); say.setAttribute('role', 'status'); say.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+  a.onclick = async e => {
+    if (e.metaKey || e.ctrlKey || !navigator.clipboard) return;
+    e.preventDefault();
+    try { await navigator.clipboard.writeText(a.href.slice(7)); } catch { location.href = a.href; return; }
+    a.dataset.tip = say.textContent = 'Скопировано'; a.classList.add('done');
+    if (!say.isConnected) document.body.append(say);
+    clearTimeout(t); t = setTimeout(() => { a.classList.remove('done'); a.dataset.tip = 'Скопировать'; say.textContent = ''; }, 1600);
+  };
+});
