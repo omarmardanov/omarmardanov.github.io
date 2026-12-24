@@ -144,7 +144,7 @@ def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.png?v=9">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=98">
+<link rel="stylesheet" href="../site.css?v=99">
 <link rel="stylesheet" href="../blog.css?v={V}">
 {"" if LAB else '<script data-goatcounter="https://omarmardanov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'}</head>
 <body class="blog {cls}">

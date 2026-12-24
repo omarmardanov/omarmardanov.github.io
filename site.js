@@ -19,13 +19,14 @@ document.querySelectorAll('.demo').forEach(d => {
   });
 });
 document.querySelectorAll('.more button').forEach(b => b.onclick = () => b.closest('.pages').classList.add('all'));
-document.querySelectorAll('.rng input').forEach(r => {
-  const ba = r.closest('figure').querySelector('.ba');
-  r.oninput = () => ba.style.setProperty('--p', r.value + '%');
-  /* тянуть можно и за саму картинку */
-  const go = e => { const b = ba.getBoundingClientRect(); r.value = (e.clientX - b.left) / b.width * 100; r.oninput(); };
+/* границу между старым и новым тянут за саму картинку или двигают стрелками */
+document.querySelectorAll('.ba').forEach(ba => {
+  let p = 50;
+  const set = v => { p = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', p + '%'); ba.setAttribute('aria-valuenow', Math.round(p)); };
+  const go = e => { const b = ba.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); };
   ba.onpointerdown = e => { ba.setPointerCapture(e.pointerId); go(e); };
   ba.onpointermove = e => { if (ba.hasPointerCapture(e.pointerId)) go(e); };
+  ba.onkeydown = e => { const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d) { e.preventDefault(); set(p + d); } };
   ba.ondragstart = e => e.preventDefault();
 });
 
