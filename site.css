@@ -415,3 +415,20 @@ input.aq{display:block;outline-offset:6px}input.aq:focus{outline:0;border-color:
 .slozh .fin{align-items:center;margin-top:24px;min-height:56px}.slozh button{border:0;background:#fff;color:#21124a;font:600 16px/1 Inter,sans-serif;padding:0 22px;height:48px;border-radius:99px;cursor:pointer}.itog{font-size:clamp(28px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
 @media(max-width:640px){.ask input.aq{font-size:22px}.cn td,.cn th{font-size:15px}.cn th+th{font-size:20px}.cn td+td,.cn th+th{padding-left:.6em}.mk1 u{display:none}.mk1 em,.mk1 s{padding:14px 14px;font-size:14px}.mk1 .ro{justify-content:space-between}.ot{grid-template-columns:1fr}.vyd li{flex-direction:column;gap:2px}.vyd span{text-align:left!important}.vyd{min-height:12em}.cvet .st{min-height:10.5em}.mk1 .ti span{font-size:13px;padding:10px;letter-spacing:-.02em}.mk1>b{font-size:29px;letter-spacing:-.05em}.mk1 .go em,.mk1 .go s{padding:14px 11px}.til{grid-template-columns:1fr 1fr}.vid .pl{min-height:290px}}
 @media(max-width:820px){.sw>div:last-child{order:-1;padding-top:0}}
+/* кейсы 26.12: поле заявок, узкие снимки, ряды фотографий, которые на телефоне стоят по две */
+svg.vw,svg.vm{width:100%;height:auto}@media(min-width:641px){svg.vw{display:block}}@media(max-width:640px){figure.vw,svg.vw{display:none!important}svg.vm{display:block}}
+.uz{max-width:760px}picture{display:block}.pole-z{margin:clamp(24px,3vw,44px) 0}
+@media(max-width:640px){.dvor img{aspect-ratio:auto}.case .ot{grid-template-columns:1fr 1fr}.case .ot figcaption{font-size:13px;line-height:1.35}}
+.case .pair{row-gap:20px}
+.kr i{display:block;height:clamp(90px,13vw,200px)}.kr{gap:12px var(--gap)}@media(max-width:640px){.case .kr{grid-template-columns:repeat(3,1fr)}.kr figcaption{font-size:12px;line-height:1.35}}
+.dve{display:flex;flex-wrap:wrap;gap:12px}.dve s{text-decoration:none;font-weight:600;font-size:clamp(18px,1.8vw,26px);line-height:1;padding:.95em 1.3em;border-radius:14px;background:#e4e3df;color:#222220}.dve .a{background:#7334cf;color:#fff}
+.four .cvet .st{min-height:0}.four{row-gap:28px}.four .mk1>b{font-size:clamp(28px,3.4vw,52px)}
+@media(max-width:820px){.side>.vw:has(.ios){max-width:320px}}
+.dva{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:clamp(12px,5vw,88px)}.dva figcaption{text-align:center}
+.k45{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-bottom:clamp(16px,2vw,28px)}.k45 i{font-style:normal;display:grid;place-items:center;aspect-ratio:1.25;background:#f4efea;color:#8d7c6e;font-size:clamp(13px,1.3vw,19px);transition:background .25s,color .25s}.k45 .on{background:#5a3b25;color:#fff}
+@media(max-width:640px){.k45{grid-template-columns:repeat(9,1fr)}.k45 i{aspect-ratio:1}}
+.slova{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);align-items:end}.slova img{aspect-ratio:1;object-fit:contain;object-position:left bottom}.slova p{margin-top:20px;font:500 clamp(20px,2vw,31px)/1.25 Inter,sans-serif;letter-spacing:-.025em}
+.pvb .r{padding-top:clamp(160px,24vw,360px)}.pvb{padding-bottom:0}
+.leg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:15px}.leg i{display:inline-block;width:12px;height:12px;margin-right:8px;box-shadow:0 0 0 1px #0002}.leg b{font-weight:400;color:var(--mut)}
+.zen{display:grid;grid-template-columns:2fr 3fr;gap:20px var(--gap);margin-top:clamp(24px,3vw,40px)}.zen>div{background:#ece8f5;padding:clamp(16px,2vw,30px)}.zen>div+div{background:#21124a;color:#fff}.zen span{display:block;font-size:15px;color:#625b75;margin-bottom:14px}.zen div+div span{color:#b9aee0}.zen p{font-size:clamp(18px,1.8vw,26px);line-height:1.4}.zen code{display:block;font:400 clamp(13px,1.6vw,23px)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+@media(max-width:640px){.slova{grid-template-columns:1fr 1fr;gap:28px 20px}.zen{grid-template-columns:1fr}.case pre{font-size:12.5px}}

@@ -51,9 +51,11 @@ if (window.LITERA) $$('.poisk').forEach(d => {
   });
 });
 if (window.KLASSY) $$('.klass').forEach(d => line(d, raw => {
-  const q = low(raw); if (!q) return [];
+  const q = low(raw); if (!q) { $$('.k45 i', d).forEach(e => e.className = ''); return []; }
   const w = q.split(' ').map(x => x.length > 5 ? x.slice(0, -2) : x.length > 3 ? x.slice(0, -1) : x);
-  return KLASSY.map(([n, t]) => [n, t, w.filter(x => (' ' + low(t)).includes(' ' + x)).length]).filter(x => x[2] === w.length).slice(0, 3).map(([n, t]) => ['Класс ' + n, t.split('|')[0]]);
+  const H = KLASSY.map(([n, t]) => [n, t, w.filter(x => (' ' + low(t)).includes(' ' + x)).length]).filter(x => x[2] === w.length);
+  $$('.k45 i', d).forEach((e, i) => e.classList.toggle('on', H.some(x => x[0] === i + 1)));
+  return H.slice(0, 3).map(([n, t]) => ['Класс ' + n, t.split('|')[0]]);
 }));
 
 /* трекер: 702 числа порциями по 80 */

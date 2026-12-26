@@ -144,15 +144,15 @@ def page(f, title, desc, body, cls='', og='img/og/index.jpg'):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.png?v=9">
 <link rel="alternate" type="application/rss+xml" title="Блог Омара Марданова" href="rss.xml">
-<link rel="stylesheet" href="../site.css?v=102">
+<link rel="stylesheet" href="../site.css?v=103">
 <link rel="stylesheet" href="../blog.css?v={V}">
 {"" if LAB else '<script data-goatcounter="https://omarmardanov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'}</head>
 <body class="blog {cls}">
-<nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt=""><span>Омар Марданов<small>Дизайнер, Баку</small></span></a><div>{nav}</div></nav>
+<nav class="top"><a class="who" href="../"><img src="../img/omar.jpg?v=11" width="800" height="800" alt=""><span>Омар Марданов<small>Дизайн‑инженер, Баку</small></span></a><div>{nav}</div></nav>
 <main>
 {body}
 </main>
-<script src="../site.js?v=102"></script>
+<script src="../site.js?v=103"></script>
 </body>
 </html>
 ''')
