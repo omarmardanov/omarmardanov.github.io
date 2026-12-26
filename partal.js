@@ -79,7 +79,7 @@ function parseQuery(raw){
 const box = document.querySelector('.ask'), inp = box.querySelector('.aq'), out = box.querySelector('dl');
 const names = { partType: 'Деталь', brand: 'Марка', model: 'Модель', year: 'Год', engine: 'Двигатель' };
 const show = () => {
-  const p = parseQuery(inp.textContent);
+  const p = parseQuery(inp.value);
   out.replaceChildren(...Object.entries(names).map(([k, n]) => {
     const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd');
     a.textContent = n; b.textContent = p[k] === 'Digər' ? 'другое' : p[k] || '—'; if (p[k]) d.className = 'ok';
@@ -87,6 +87,7 @@ const show = () => {
   }));
 };
 const bs = box.querySelectorAll('button');
-bs.forEach(b => b.onclick = () => { inp.textContent = b.textContent.replace(/\u00a0/g, ' '); bs.forEach(x => x.setAttribute('aria-pressed', x === b)); show(); });
+bs.forEach(b => b.onclick = () => { inp.value = b.textContent.replace(/\u00a0/g, ' '); bs.forEach(x => x.setAttribute('aria-pressed', x === b)); show(); });
+inp.oninput = () => { bs.forEach(x => x.setAttribute('aria-pressed', 'false')); show(); };
 show();
 })();
